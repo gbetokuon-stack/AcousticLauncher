@@ -243,6 +243,7 @@ export default function PlayerModel3D({ uuid, username, slim = false, customSkin
   return (
     <div ref={containerRef} className={`w-full h-full ${className}`} style={{ minWidth: 0, minHeight: 0 }}>
       <Canvas
+        dpr={[1, 1.5]}
         frameloop={visible ? 'always' : 'never'}
         camera={{ position: [0, 0.5, 7.5], fov: 26 }}
         gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}

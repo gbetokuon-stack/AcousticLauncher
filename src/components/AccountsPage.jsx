@@ -9,7 +9,7 @@ import {
 import { MaidTeaIcon, MaidBowIcon, TohruMagicCircleLarge, TohruHornsIcon, DragonFlameIcon } from './DragonIcons.jsx'
 import { PageHeader, Card, Button, Badge } from './ui.jsx'
 import PlayerHead from './PlayerHead.jsx'
-import PlayerModel3D from './PlayerModel3D.jsx'
+const PlayerModel3D = React.lazy(() => import('./PlayerModel3D.jsx'))
 import AddAccountModal from './AddAccountModal.jsx'
 import SkinCustomizeModal from './SkinCustomizeModal.jsx'
 
@@ -396,12 +396,14 @@ export default function AccountsPage() {
           <>
             {/* 3D Canvas Box */}
             <div className="relative z-10 w-full flex-1 min-h-0">
-              <PlayerModel3D
-                uuid={selected.uuid}
-                username={selected.username}
-                slim={slim}
-                customSkinUrl={appliedSkinUrl}
-              />
+              <React.Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm text-fgdim">Đang tải mô hình 3D…</div>}>
+                <PlayerModel3D
+                  uuid={selected.uuid}
+                  username={selected.username}
+                  slim={slim}
+                  customSkinUrl={appliedSkinUrl}
+                />
+              </React.Suspense>
             </div>
 
             {/* Profile Detail Overlay */}

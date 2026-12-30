@@ -261,10 +261,11 @@ export default function TitleBar({
             <button
               key={item.id}
               onClick={() => handleTabClick(item.id)}
+              aria-current={isActive ? 'page' : undefined}
               className={[
-                'relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer flex-shrink-0',
+                'relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors duration-150 cursor-pointer flex-shrink-0 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2',
                 isActive
-                  ? 'bg-accent/20 border border-accent/40 text-accent shadow-[0_0_16px_var(--color-accentsoft)] scale-105'
+                  ? 'bg-accent/15 border border-accent/40 text-fg'
                   : 'text-fgdim hover:text-fg hover:bg-white/5 border border-transparent hover:border-line/60',
               ].join(' ')}
             >

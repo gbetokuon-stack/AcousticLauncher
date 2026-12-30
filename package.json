@@ -1,7 +1,7 @@
 {
   "name": "acousticforge",
   "private": true,
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "AcousticForge — Minecraft Client & Profile Manager by Acoustic",
   "author": "Acoustic",
   "type": "module",
@@ -17,13 +17,13 @@
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "@phosphor-icons/react": "^2.1.10",
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.6.1",
-    "@tailwindcss/vite": "^4.3.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@tailwindcss/vite": "^4.3.5",
     "discord-rpc": "^4.0.1",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5",
-    "tailwindcss": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
     "three": "^0.184.0",
     "yauzl": "^3.2.0"
   },

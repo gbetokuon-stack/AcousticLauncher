@@ -196,3 +196,9 @@ button { font-family: inherit; }
 .animate-blob3 {
   animation: blob3 22s infinite alternate ease-in-out;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob1, .animate-blob2, .animate-blob3, .toast-in {
+    animation: none;
+  }
+}

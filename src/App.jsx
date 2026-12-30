@@ -1,13 +1,7 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react'
 import TitleBar from './components/TitleBar.jsx'
 import HomePage from './components/HomePage.jsx'
-import ProfilesPage from './components/ProfilesPage.jsx'
-import AccountsPage from './components/AccountsPage.jsx'
-import SettingsPage from './components/SettingsPage.jsx'
 import PlayPage from './components/PlayPage.jsx'
-import ModsPage from './components/ModsPage.jsx'
-import ServersPage from './components/ServersPage.jsx'
-import ScreenshotsPage from './components/ScreenshotsPage.jsx'
 import AmbientParticles from './components/AmbientParticles.jsx'
 import LauncherSplashLoader from './components/LauncherSplashLoader.jsx'
 import JavaDownloadModal from './components/JavaDownloadModal.jsx'
@@ -20,6 +14,13 @@ import cherryBlossom from './assets/video/cherry-blossom.1920x1080.mp4'
 import minecraftSunsetFarm from './assets/video/minecraft-sunset-farm.3840x2160.mp4'
 import sakuraForest from './assets/video/sakura-forest-minecraft.1920x1080.mp4'
 import sunsetShader from './assets/video/sunset-shader.1920x1080.mp4'
+
+const ProfilesPage = React.lazy(() => import('./components/ProfilesPage.jsx'))
+const AccountsPage = React.lazy(() => import('./components/AccountsPage.jsx'))
+const SettingsPage = React.lazy(() => import('./components/SettingsPage.jsx'))
+const ServersPage = React.lazy(() => import('./components/ServersPage.jsx'))
+const ScreenshotsPage = React.lazy(() => import('./components/ScreenshotsPage.jsx'))
+const ModsPage = React.lazy(() => import('./components/ModsPage.jsx'))
 
 const VIDEO_MAP = {
   'cherry-blossom.1920x1080.mp4': cherryBlossom,
@@ -34,6 +35,18 @@ function AppInner() {
   const [activePage, setActivePage] = useState('home')
   const [settings, setSettings] = useState(null)
   const [activeVideoBg, setActiveVideoBg] = useState(null)
+  const videoRef = useRef(null)
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const syncPlayback = () => {
+      if (document.hidden) video.pause()
+      else video.play().catch(() => {})
+    }
+    syncPlayback()
+    document.addEventListener('visibilitychange', syncPlayback)
+    return () => document.removeEventListener('visibilitychange', syncPlayback)
+  }, [activeVideoBg])
   
   const reloadSettings = useCallback(async () => {
     if (!isElectron) return
@@ -422,7 +435,7 @@ function AppInner() {
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
           <video
             key={activeVideoBg}
-            autoPlay
+            ref={videoRef}
             loop={settings?.videoBg !== 'random'}
             muted
             playsInline
@@ -456,7 +469,9 @@ function AppInner() {
           <LauncherSplashLoader />
         ) : (
           <main className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
-            {render()}
+            <React.Suspense fallback={<div role="status" className="m-auto text-sm text-fgdim">Đang tải…</div>}>
+              {render()}
+            </React.Suspense>
           </main>
         )}
       </div>
