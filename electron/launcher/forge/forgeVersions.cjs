@@ -14,7 +14,7 @@ const TTL = 30 * 60 * 1000
  */
 async function fetchPromos() {
   if (_cache && Date.now() - _cacheTime < TTL) return _cache
-  _cache = await httpsGet(PROMOS_URL)
+  _cache = await httpsGet(PROMOS_URL, { timeoutMs: 5000 })
   _cacheTime = Date.now()
   return _cache
 }
@@ -27,36 +27,21 @@ async function fetchPromos() {
  */
 async function listVersions(mcVersion) {
   if (!mcVersion) return []
-  const result = []
-  try {
-    const promos = await fetchPromos()
-    const recKey = `${mcVersion}-recommended`
-    const latKey = `${mcVersion}-latest`
-    if (promos?.promos?.[recKey]) {
-      result.push({ version: promos.promos[recKey], mcVersion, recommended: true })
-    }
-    if (promos?.promos?.[latKey] && promos.promos[latKey] !== promos?.promos?.[recKey]) {
-      result.push({ version: promos.promos[latKey], mcVersion, latest: true })
-    }
-  } catch {}
-
-  // Optionally scan maven-metadata for full list (best-effort)
-  try {
-    const metaUrl = `https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml`
-    const xml = await httpsGet(metaUrl, { raw: true })
-    const versions = parseForgeMetadata(xml)
-    for (const v of versions) {
-      if (v.mcVersion === mcVersion) {
-        if (!result.find((r) => r.version === v.version)) {
-          result.push(v)
-        }
-      }
-    }
-  } catch {}
-
-  // Sort newest first
-  result.sort((a, b) => compareVersions(b.version, a.version))
-  return result
+  const metaUrl = 'https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml'
+  const [metadata, promotions] = await Promise.allSettled([
+    httpsGet(metaUrl, { raw: true }),
+    fetchPromos(),
+  ])
+  const promos = promotions.value?.promos
+  const recommended = promos?.[mcVersion + '-recommended']
+  const promoted = promos?.[mcVersion + '-latest']
+  const versions = new Set(parseForgeMetadata(metadata.value || '')
+    .filter(v => v.mcVersion === mcVersion).map(v => v.version))
+  if (recommended) versions.add(recommended)
+  if (promoted) versions.add(promoted)
+  if (!versions.size && metadata.status === 'rejected') throw metadata.reason
+  return [...versions].sort((a,b) => compareVersions(b,a))
+    .map((version, i) => ({ version, mcVersion, recommended: version === recommended, latest: i === 0 }))
 }
 
 function parseForgeMetadata(xml) {

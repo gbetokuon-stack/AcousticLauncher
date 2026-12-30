@@ -75,9 +75,8 @@ export default function SettingsPage({
   return (
     <div className="flex-1 overflow-auto">
       <PageHeader
-        eyebrow="👓 THIẾT LẬP KOBAYASHI"
-        title="Cài Đặt Hệ Thống & Ma Thuật"
-        subtitle="Tinh chỉnh giao diện Rồng Hầu Gái, cấu hình JRE runtime và quản lý dữ liệu cho Kobayashi-sama."
+        title="Cài đặt"
+          subtitle="Tùy chỉnh launcher và các thiết lập trò chơi."
       />
 
       <div className="px-8 pt-6 pb-5 space-y-4">

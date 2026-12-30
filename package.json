@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "start": "npm run build && electron .",
     "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
-    "electron:build": "npm run build && electron-builder"
+    "electron:build": "npm run build -- --outDir out/renderer --emptyOutDir && electron-builder"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -48,9 +48,10 @@
       "buildResources": "build-resources"
     },
     "files": [
-      "dist/**/*",
+      "package.json",
       "electron/**/*",
-      "!**/*.map"
+      "!**/*.map",
+      { "from": "out/renderer", "to": "dist", "filter": ["**/*"] }
     ],
     "nsis": {
       "oneClick": true,

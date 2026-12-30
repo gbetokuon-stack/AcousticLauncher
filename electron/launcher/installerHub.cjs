@@ -134,9 +134,9 @@ function register({ ipcMain, paths, readJson, atomicWriteJson, getMainWindow }) 
   })
 
   // Backward-compat: vanilla version list lives here now (moved out of vanillaRunner.cjs).
-  ipcMain.handle('vanilla:listVersions', async () => {
+  ipcMain.handle('vanilla:listVersions', async (_e, refresh) => {
     try {
-      const versions = await vanillaInstaller.listVersions()
+      const versions = await vanillaInstaller.listVersions(refresh === true)
       return { ok: true, versions }
     } catch (ex) {
       return { ok: false, error: ex.message || String(ex), versions: [] }

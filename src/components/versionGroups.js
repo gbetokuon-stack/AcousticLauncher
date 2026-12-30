@@ -45,18 +45,20 @@ const FALLBACK = [
   { major: '1.16', versions: ['1.16.5', '1.16.4', '1.16.1', '1.16'] },
 ]
 
-export async function fetchVersionGroups() {
+export async function fetchVersionGroups(refresh = false) {
   let versions
   if (typeof window !== 'undefined' && window.electronAPI?.listVanillaVersions) {
-    const r = await window.electronAPI.listVanillaVersions()
+    const r = await window.electronAPI.listVanillaVersions(refresh)
     if (r?.error) throw new Error(r.error)
     versions = r.versions || []
   } else {
-    const res = await fetch('https://launchermeta.mojang.com/mc/game/version_manifest_v2.json')
+    const res = await fetch('https://launchermeta.mojang.com/mc/game/version_manifest_v2.json', { cache: refresh ? 'reload' : 'default' })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     versions = (await res.json()).versions
   }
 
+  const latest = versions.find(v => v.type === 'release')?.id
+  if (!latest) throw new Error('Missing Minecraft releases')
   const majorMap = new Map()
   const ensureMajor = (m) => {
     if (!majorMap.has(m)) majorMap.set(m, { release: [], pre: [], snapshot: [] })
@@ -117,19 +119,16 @@ export async function fetchVersionGroups() {
       return { major: m, sections }
     })
 
-  return { releaseGroups, vanillaGroups }
+  return { releaseGroups, vanillaGroups, latest }
 }
 
-let _cache = null
-export async function getVersionGroups() {
-  if (_cache) return _cache
+let lastGood
+export async function getVersionGroups(refresh = false) {
   try {
-    _cache = await fetchVersionGroups()
-    return _cache
+    lastGood = await fetchVersionGroups(refresh)
+    return lastGood
   } catch (e) {
-    console.warn('[VersionGroups] fetch failed, using fallback:', e?.message)
-    const fallback = { releaseGroups: FALLBACK, vanillaGroups: null }
-    _cache = fallback
-    return fallback
+    console.warn('[VersionGroups]', e.message)
+    return { ...(lastGood || { releaseGroups: FALLBACK, vanillaGroups: null }), offline: true }
   }
 }

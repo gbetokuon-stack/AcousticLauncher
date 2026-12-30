@@ -24,9 +24,9 @@ import { getVersionImage, getVersionGroups, getMajorVersion } from './versionGro
 
 const isElectron = typeof window !== 'undefined' && !!window.electronAPI
 
-export default function ProfilesPage({ profiles, selectedProfileId, reload, onSelect, onPlay, navigate, runningProfileId, playState, installs = {}, doInstall }) {
+export default function ProfilesPage({ createInitially, profiles, selectedProfileId, reload, onSelect, onPlay, navigate, runningProfileId, playState, installs = {}, doInstall }) {
   const toast = useToast()
-  const [showCreate, setShowCreate] = useState(false)
+  const [showCreate, setShowCreate] = useState(!!createInitially)
   const [deleteId, setDeleteId] = useState(null)
   const [editId, setEditId] = useState(null)
   const [managingProfileId, setManagingProfileId] = useState(null)
@@ -78,9 +78,8 @@ export default function ProfilesPage({ profiles, selectedProfileId, reload, onSe
     <div className="flex-1 flex flex-col min-h-0">
       <div className="flex-shrink-0">
         <PageHeader
-          eyebrow="🐉 KHO LƯU TRỮ BẢN RỒNG"
-          title="Quản Lý Bản Cài Đặt (Profiles)"
-          subtitle="Mỗi profile là một thế giới riêng biệt với mods, shaders, và thiết lập tối ưu."
+          title="Hồ sơ"
+          subtitle="Quản lý phiên bản Minecraft, mod và cấu hình riêng cho từng hồ sơ."
         >
           <div className="flex items-center gap-2">
             <div className="relative">
@@ -95,7 +94,7 @@ export default function ProfilesPage({ profiles, selectedProfileId, reload, onSe
             </div>
             <Button variant="primary" onClick={() => setShowCreate(true)} className="gap-1.5 font-bold">
               <TohruHornsIcon size={15} />
-              Tạo Bản Rồng Mới
+              Tạo hồ sơ
             </Button>
           </div>
         </PageHeader>
@@ -105,12 +104,12 @@ export default function ProfilesPage({ profiles, selectedProfileId, reload, onSe
         {profiles.length === 0 ? (
           <EmptyState
             icon={<PuzzlePiece size={24} weight="duotone" />}
-            title="Chưa có profile nào"
+            title="Chưa có hồ sơ nào"
             desc="Tạo profile Minecraft đầu tiên của bạn. Hỗ trợ Vanilla, Fabric và Forge."
             action={
               <Button variant="primary" size="lg" onClick={() => setShowCreate(true)}>
                 <Plus size={16} weight="bold" />
-                Tạo profile đầu tiên
+                Tạo hồ sơ đầu tiên
               </Button>
             }
           />
@@ -569,20 +568,21 @@ function CreateProfileModal({ onClose, onCreated }) {
   })
   const [submitting, setSubmitting] = useState(false)
   const [versionGroups, setVersionGroups] = useState({ releaseGroups: [], vanillaGroups: [] })
+  const [refresh, setRefresh] = useState(0)
   const [loadingMc, setLoadingMc] = useState(true)
 
   useEffect(() => {
     let cancelled = false
     setLoadingMc(true)
-    getVersionGroups().then((g) => {
+    getVersionGroups(refresh > 0).then((g) => {
       if (cancelled) return
       setVersionGroups(g)
       const first = (g.releaseGroups?.[0]?.versions || [])[0]
-      setVersion(first || '')
+      setVersion(prev => refresh ? prev : g.latest || first || '')
       setLoadingMc(false)
     }).catch(() => setLoadingMc(false))
     return () => { cancelled = true }
-  }, [])
+  }, [refresh])
 
   const loaderLabel = LOADERS.find((l) => l.id === loader)?.label || loader
 
@@ -684,7 +684,7 @@ function CreateProfileModal({ onClose, onCreated }) {
                     <button
                       key={l.id}
                       type="button"
-                      onClick={() => setLoader(l.id)}
+                      onClick={() => { if (l.id !== loader) { setLoaderVersion(''); setLoader(l.id) } }}
                       className={[
                         'flex-1 flex flex-col items-center gap-1.5 py-2.5 rounded-xl ring-1 transition-all',
                         loader === l.id
@@ -703,7 +703,22 @@ function CreateProfileModal({ onClose, onCreated }) {
 
             {/* Right — version picker */}
             <div className="flex-1 min-w-0 overflow-y-auto px-6 py-5">
-              {loader === 'vanilla' ? (
+              <div className="flex items-center justify-between mb-3 gap-2 text-xs">
+                {versionGroups.offline ? (
+                  <span className="text-warn">Không thể cập nhật. Đang dùng danh sách dự phòng.</span>
+                ) : (
+                  <button disabled={loadingMc || !versionGroups.latest}
+                    className="text-accent font-semibold hover:underline disabled:opacity-60"
+                    onClick={() => { if (version !== versionGroups.latest) { setLoaderVersion(''); setVersion(versionGroups.latest) } }}>
+                    {versionGroups.latest && 'Minecraft mới nhất · ' + versionGroups.latest}
+                  </button>
+                )}
+                <button disabled={loadingMc} className="rounded-lg bg-bg2 px-3 py-2 text-fg hover:bg-bg3 disabled:opacity-60"
+                  onClick={() => { setLoaderVersion(''); setLoadingMc(true); setRefresh(n => n + 1) }}>
+                  {loadingMc ? 'Đang tải…' : 'Làm mới'}
+                </button>
+              </div>
+              {loadingMc ? null : loader === 'vanilla' ? (
                 <VanillaVersionAccordion
                   selectedVersion={version}
                   onSelect={(v) => setVersion(v)}
@@ -735,7 +750,7 @@ function CreateProfileModal({ onClose, onCreated }) {
 
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-5 h-5 rounded-full bg-accentsoft ring-1 ring-accent/40 flex items-center justify-center text-[10px] font-bold text-accent">2</div>
-                    <p className="text-xs font-semibold text-fgdim">Chọn phiên bản {loaderLabel}</p>
+                    <p className="text-xs font-semibold text-fgdim">Chọn phiên bản {loaderLabel} cho Minecraft {version}</p>
                   </div>
                   <LoaderVersionList
                     loader={loader}
@@ -755,7 +770,7 @@ function CreateProfileModal({ onClose, onCreated }) {
           <Button
             variant="primary"
             loading={submitting}
-            disabled={submitting || loadingMc || !version}
+            disabled={submitting || loadingMc || !version || (loader !== 'vanilla' && !loaderVersion)}
             onClick={submit}
             size="lg"
           >
@@ -917,25 +932,34 @@ function VanillaVersionAccordion({ groups, selectedVersion, onSelect, loading })
 
 function LoaderVersionList({ loader, gameVersion, selectedVersion, onSelect }) {
   const [list, setList] = useState([])
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    if (!isElectron || !gameVersion) { setList([]); return }
+    let cancelled = false
     setLoading(true)
+    setFailed(false)
     setList([])
-    window.electronAPI.listLoaderVersions(loader, gameVersion).then((r) => {
-      setLoading(false)
-      if (r?.ok) setList(r.versions || [])
-    }).catch(() => setLoading(false))
-  }, [loader, gameVersion])
-
-  useEffect(() => {
-    if (list.length > 0 && !selectedVersion) {
-      const stable = list.find((v) => v.stable || v.recommended || v.latest)
-      onSelect((stable || list[0]).version)
+    async function load() {
+      try {
+        const r = await window.electronAPI.listLoaderVersions(loader, gameVersion)
+        if (cancelled) return
+        if (!r?.ok) throw new Error(r?.error)
+        const versions = r.versions.filter(v => v.version)
+        const preferred = versions.find(v => loader === 'fabric' ? v.stable : v.latest) || versions[0]
+        setList(versions.map(v => ({ ...v, latest: v === preferred })))
+        onSelect(preferred?.version || '')
+      } catch {
+        if (!cancelled) setFailed(true)
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
     }
-  }, [list])
+    load()
+    return () => { cancelled = true }
+  }, [loader, gameVersion, onSelect])
 
+  if (failed) return <p className="text-xs text-warn">Không tải được danh sách {loader}. Bấm Làm mới để thử lại.</p>
   if (loading) {
     return (
       <div className="flex items-center gap-2 text-xs text-fgfaint">
@@ -952,7 +976,7 @@ function LoaderVersionList({ loader, gameVersion, selectedVersion, onSelect }) {
     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
       {list.map((v) => {
         const active = selectedVersion === v.version
-        const tag = v.recommended ? 'Khuyến nghị' : v.latest ? 'Mới nhất' : null
+        const tag = v.latest ? (v.stable ? 'Ổn định mới nhất' : 'Mới nhất') : v.recommended ? 'Khuyến nghị' : null
         return (
           <button
             key={v.version}

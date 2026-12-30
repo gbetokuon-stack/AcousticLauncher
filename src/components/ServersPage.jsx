@@ -125,9 +125,8 @@ export default function ServersPage({ profiles, selectedProfileId, onPlayServer,
   return (
     <div className="flex-1 flex flex-col min-h-0 min-w-0">
       <PageHeader
-        eyebrow="🔮 CỔNG DỊCH CHUYỂN THỨ NGUYÊN"
-        title="Cổng Ma Pháp & Ping Trực Tiếp"
-        subtitle="Khám phá các thế giới song song, kiểm tra ma lực kết nối và bay thẳng vào máy chủ."
+        title="Máy chủ"
+          subtitle="Quản lý địa chỉ máy chủ và kiểm tra kết nối."
       >
         <Button
           variant="ghost"

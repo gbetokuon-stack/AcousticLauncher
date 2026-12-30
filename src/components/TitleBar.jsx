@@ -6,32 +6,12 @@ import {
 } from '@phosphor-icons/react'
 import {
   AcousticForgeDragonCrest,
-  TohruHornsIcon,
-  DragonFlameIcon,
-  DragonTailIcon,
-  MagicCircleIcon,
-  DragonMeatIcon,
   MaidBowIcon,
-  MaidTeaIcon,
-  KobayashiGlassesIcon,
-  DragonCpuMatrixIcon,
-  DragonTelemetryIcon,
 } from './DragonIcons.jsx'
 import { THEMES } from '../theme/themeConfig.js'
 import { playSound } from '../utils/sound.js'
 import { useAccounts } from '../hooks/useAccounts.jsx'
 import PlayerHead from './PlayerHead.jsx'
-
-const NAV_ITEMS = [
-  { id: 'home',        label: 'Dinh Thự',    icon: TohruHornsIcon },
-  { id: 'play',        label: 'Khai Hỏa',    icon: DragonFlameIcon, badge: 'Play' },
-  { id: 'profiles',    label: 'Bản Rồng',    icon: DragonTailIcon },
-  { id: 'mods',        label: 'Modpack',     icon: DragonMeatIcon },
-  { id: 'servers',     label: 'Máy Chủ',     icon: MagicCircleIcon },
-  { id: 'screenshots', label: 'Kỷ Niệm',     icon: MaidBowIcon },
-  { id: 'accounts',    label: 'Khế Ước',     icon: MaidTeaIcon },
-  { id: 'settings',    label: 'Cài Đặt',     icon: KobayashiGlassesIcon },
-]
 
 export default function TitleBar({
   currentTheme = 'tohru',
@@ -59,36 +39,6 @@ export default function TitleBar({
   const [selectedRelease, setSelectedRelease] = useState(null)
   const [loading, setLoading] = useState(false)
   const dropdownRef = useRef(null)
-
-  // Real-time HUD Telemetry & Clock
-  const [clockTime, setClockTime] = useState('')
-  const [hudStats, setHudStats] = useState({ cpu: 14, ramUsed: 3.8, ramTotal: 16, ping: 24 })
-
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date()
-      setClockTime(now.toTimeString().split(' ')[0])
-    }
-    updateClock()
-    const timer = setInterval(updateClock, 1000)
-    return () => clearInterval(timer)
-  }, [])
-
-  useEffect(() => {
-    if (!isElectron) return
-    window.electronAPI.getSystemStats?.().then((st) => {
-      if (st) {
-        const total = st.totalMemGb || 16
-        const free = st.freeMemGb || 12
-        const used = Math.max(1, +(total - free).toFixed(1))
-        setHudStats((prev) => ({
-          ...prev,
-          ramUsed: used,
-          ramTotal: total,
-        }))
-      }
-    }).catch(() => {})
-  }, [isElectron])
 
   // Listen to maximize state changes
   useEffect(() => {
@@ -182,7 +132,7 @@ export default function TitleBar({
 
   const handleTabClick = (id) => {
     playSound('tab', soundEnabled)
-    onNavigate?.(id)
+    React.startTransition(() => onNavigate?.(id))
   }
 
   // Minimal Custom Markdown Renderer
@@ -232,7 +182,7 @@ export default function TitleBar({
   }
 
   return (
-    <header className="titlebar h-13 flex items-center select-none bg-bg0/95 border-b border-line/80 relative z-[9999] px-2 backdrop-blur-xl">
+    <header className="titlebar h-14 shrink-0 flex items-center select-none bg-bg0/95 border-b border-line/80 relative z-[9999] px-2 backdrop-blur-xl">
       {/* ── LEFT: BRAND LOGO & CREST ── */}
       <div
         onClick={() => handleTabClick('home')}
@@ -244,92 +194,14 @@ export default function TitleBar({
         <div className="flex flex-col">
           <div className="text-[13px] font-black tracking-tight text-fg flex items-center gap-1 leading-none">
             <span><span className="text-accent">Acoustic</span>Forge</span>
-            <span className="text-[11px] text-accent animate-pulse select-none">♥</span>
           </div>
           <div className="text-[8.5px] font-extrabold text-accent/80 tracking-widest uppercase mt-0.5 leading-none">
-            Dragon Maid
+            Minecraft Launcher
           </div>
         </div>
       </div>
 
-      {/* ── CENTER: MODERN HORIZONTAL NAVIGATION PILLS ── */}
-      <nav className="no-drag flex-1 flex items-center justify-center gap-1 px-2 overflow-x-auto custom-scrollbar">
-        {NAV_ITEMS.map((item) => {
-          const isActive = activePage === item.id
-          const Icon = item.icon
-          return (
-            <button
-              key={item.id}
-              onClick={() => handleTabClick(item.id)}
-              aria-current={isActive ? 'page' : undefined}
-              className={[
-                'relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors duration-150 cursor-pointer flex-shrink-0 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2',
-                isActive
-                  ? 'bg-accent/15 border border-accent/40 text-fg'
-                  : 'text-fgdim hover:text-fg hover:bg-white/5 border border-transparent hover:border-line/60',
-              ].join(' ')}
-            >
-              <Icon size={16} className={isActive ? 'text-accent' : 'text-fgfaint'} />
-              <span>{item.label}</span>
-              {item.badge && (
-                <span className="text-[8.5px] font-black px-1.5 py-0.2 rounded-full bg-accent text-accentfg ml-0.5 leading-none uppercase">
-                  {item.badge}
-                </span>
-              )}
-              {isActive && (
-                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]" />
-              )}
-            </button>
-          )
-        })}
-      </nav>
-
-      {/* ── REAL-TIME CYBER-DRAGON TELEMETRY HUD STRIP ── */}
-      <div className="hidden xl:flex items-center gap-2.5 px-3 py-1 rounded-xl bg-bg1/80 border border-line/80 font-mono text-[10.5px] select-none text-fgdim shadow-inner mr-1">
-        {/* Digital Clock */}
-        <div className="flex items-center gap-1 text-accent font-bold">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
-          <span>{clockTime || '00:00:00'}</span>
-        </div>
-
-        <span className="text-line">|</span>
-
-        {/* Hardware mini telemetry */}
-        <div className="flex items-center gap-1.5 text-fgdim" title="Mức tải CPU ước lượng">
-          <DragonCpuMatrixIcon size={12} className="text-accent" />
-          <span>CPU ~{hudStats.cpu}%</span>
-        </div>
-
-        <span className="text-line">|</span>
-
-        <div className="flex items-center gap-1.5 text-fgdim" title="RAM hệ thống">
-          <DragonTelemetryIcon size={12} className="text-amber-400" />
-          <span>RAM {hudStats.ramUsed}/{hudStats.ramTotal}G</span>
-        </div>
-
-        <span className="text-line">|</span>
-
-        {/* Network Latency */}
-        <div className="flex items-center gap-1 text-emerald-400 font-bold" title="Độ trễ mạng trung bình">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span>{hudStats.ping}ms</span>
-        </div>
-
-        <span className="text-line">|</span>
-
-        {/* Audio Equalizer jumping bars */}
-        <div className="flex items-end gap-0.5 h-3 px-0.5" title="Tần số sóng âm launcher">
-          <div className="w-0.5 bg-accent rounded-full animate-[pulse_0.8s_ease-in-out_infinite] h-2" />
-          <div className="w-0.5 bg-rose-400 rounded-full animate-[pulse_1.2s_ease-in-out_infinite] h-3" />
-          <div className="w-0.5 bg-amber-400 rounded-full animate-[pulse_0.6s_ease-in-out_infinite] h-1.5" />
-          <div className="w-0.5 bg-accent rounded-full animate-[pulse_1.0s_ease-in-out_infinite] h-2.5" />
-        </div>
-
-        <span className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-accent/15 border border-accent/30 text-accent">
-          TOHRU CORE
-        </span>
-      </div>
-
+      <div className="flex-1 h-full" />
       {/* ── RIGHT: USER PROFILE, CONTROLS & WINDOW BUTTONS ── */}
       <div className="no-drag flex h-full items-center gap-1.5 relative flex-shrink-0 pl-2">
         {/* Game running live status indicator */}

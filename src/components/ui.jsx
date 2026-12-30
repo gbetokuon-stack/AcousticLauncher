@@ -11,10 +11,10 @@ export function PageHeader({ eyebrow, title, subtitle, children }) {
           <span className="text-[9.5px] uppercase tracking-widest text-accent font-bold mb-1.5 block leading-none">{eyebrow}</span>
         )}
         {title && (
-          <h1 className="text-lg font-black text-fg leading-none tracking-tight">{title}</h1>
+          <h1 className="text-[26px] font-bold text-fg leading-tight tracking-tight">{title}</h1>
         )}
         {subtitle && (
-          <p className="text-[11px] text-fgfaint mt-1.5 leading-normal max-w-2xl truncate">{subtitle}</p>
+          <p className="text-xs text-fgdim mt-1 leading-normal max-w-2xl truncate">{subtitle}</p>
         )}
       </div>
       {children && (

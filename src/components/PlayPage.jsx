@@ -224,9 +224,8 @@ export default function PlayPage({
     <div className={`flex-1 flex flex-col overflow-hidden min-h-0 min-w-0 ${fullscreenTerminal ? 'fixed inset-0 z-50 bg-bg0 p-4' : ''}`}>
       {!fullscreenTerminal && (
         <PageHeader
-          eyebrow="🐉 BẢN DOANH TÁC CHIẾN"
-          title="Khai Hỏa & Phòng Điều Khiển Log Rồng"
-          subtitle="Khởi chạy Minecraft, theo dõi chu kỳ vòng đời tiến trình, telemetry và phân tích logs thông minh."
+          title="Chơi game"
+          subtitle="Khởi chạy Minecraft và theo dõi nhật ký trò chơi."
         >
           <ProfileSwitcher
             profiles={profiles}

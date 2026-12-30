@@ -193,9 +193,8 @@ export default function AccountsPage() {
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden border-r border-line bg-transparent">
         {/* Header */}
         <PageHeader
-          eyebrow="🎀 KHẾ ƯỚC CHỦ NHÂN"
-          title="Khế Ước Hầu Gái & Tài Khoản"
-          subtitle="Đăng nhập tài khoản Microsoft hoặc tài khoản Offline để đồng hành cùng Tohru."
+          title="Tài khoản"
+          subtitle="Đăng nhập Microsoft hoặc sử dụng tài khoản ngoại tuyến."
         >
           <Button variant="primary" onClick={() => setShowAddModal(true)} className="gap-2 font-bold">
             <MaidBowIcon size={16} />

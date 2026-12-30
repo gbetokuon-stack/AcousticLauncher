@@ -84,9 +84,8 @@ export default function ScreenshotsPage({ profiles, selectedProfileId, onSelectP
   return (
     <div className="flex-1 flex flex-col min-h-0 min-w-0">
       <PageHeader
-        eyebrow="🎀 CUỘN TRANH KỶ NIỆM"
-        title="Ảnh Chụp Màn Hình F2 (Screenshots)"
-        subtitle="Lưu giữ những khoảnh khắc phiêu lưu kỳ diệu trong Minecraft dâng tặng Kobayashi-sama."
+        title="Ảnh chụp"
+          subtitle="Xem lại ảnh đã chụp bằng phím F2 trong Minecraft."
       >
         <div className="flex items-center gap-2">
           {profiles.length > 0 && (

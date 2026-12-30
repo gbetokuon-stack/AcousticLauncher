@@ -16,15 +16,15 @@ let _manifest = null
 let _manifestTime = 0
 const MANIFEST_TTL = 10 * 60 * 1000
 
-async function getManifest() {
-  if (_manifest && Date.now() - _manifestTime < MANIFEST_TTL) return _manifest
+async function getManifest(refresh = false) {
+  if (!refresh && _manifest && Date.now() - _manifestTime < MANIFEST_TTL) return _manifest
   _manifest = await httpsGet(MANIFEST_URL)
   _manifestTime = Date.now()
   return _manifest
 }
 
-async function listVersions() {
-  const m = await getManifest()
+async function listVersions(refresh = false) {
+  const m = await getManifest(refresh)
   return m.versions.map((v) => ({ id: v.id, type: v.type, releaseTime: v.releaseTime }))
 }
 

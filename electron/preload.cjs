@@ -76,7 +76,7 @@ const api = {
   },
 
   // version list
-  listVanillaVersions: () => ipcRenderer.invoke('vanilla:listVersions'),
+  listVanillaVersions: (refresh = false) => ipcRenderer.invoke('vanilla:listVersions', refresh),
 
   // installer hub (multi-loader)
   listLoaderVersions:   (loader, mcVersion) => ipcRenderer.invoke('installer:listLoaderVersions', loader, mcVersion),

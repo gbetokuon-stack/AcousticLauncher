@@ -16,6 +16,8 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    emptyOutDir: true,
+    // Running file:// windows may still request lazy chunks from an earlier build.
+    // The packaging script builds a clean renderer in a separate directory.
+    emptyOutDir: false,
   },
 })

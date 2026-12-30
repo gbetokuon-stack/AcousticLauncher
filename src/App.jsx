@@ -1,3 +1,4 @@
+import Navigation from './components/Navigation.jsx'
 import React, { useCallback, useEffect, useState, useRef } from 'react'
 import TitleBar from './components/TitleBar.jsx'
 import HomePage from './components/HomePage.jsx'
@@ -316,13 +317,14 @@ function AppInner() {
             profiles={profilesData.profiles}
             selectedProfileId={profilesData.selectedProfileId}
             onPlay={onPlay}
-            onNavigate={setActivePage}
+            onNavigate={navigate}
             soundEnabled={soundEnabled}
           />
         )
       case 'profiles':
         return (
           <ProfilesPage
+            createInitially={pageContext?.createProfile}
             profiles={profilesData.profiles}
             selectedProfileId={profilesData.selectedProfileId}
             reload={reload}
@@ -446,13 +448,6 @@ function AppInner() {
         </div>
       )}
 
-      {/* Moving Ambient Background Blobs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute w-[40vw] h-[40vw] rounded-full bg-accent/12 blur-[100px] animate-blob1 top-[-10%] left-[-10%]" />
-        <div className="absolute w-[35vw] h-[35vw] rounded-full bg-orange-500/8 blur-[100px] animate-blob2 bottom-[-10%] right-[-10%]" />
-        <div className="absolute w-[30vw] h-[30vw] rounded-full bg-rose-500/7 blur-[80px] animate-blob3 top-[40%] left-[50%]" />
-      </div>
-
       <div className="relative z-10 flex-1 flex flex-col min-h-0">
         <TitleBar
           currentTheme={currentTheme}
@@ -468,11 +463,16 @@ function AppInner() {
         {(loading || !splashDone) ? (
           <LauncherSplashLoader />
         ) : (
+          <div className="workspace flex flex-1 min-h-0">
+          <Navigation active={activePage} sound={soundEnabled} go={id => { setActivePage(id); setPageContext(null) }} />
           <main className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
             <React.Suspense fallback={<div role="status" className="m-auto text-sm text-fgdim">Đang tải…</div>}>
-              {render()}
+              <ErrorBoundary key={activePage}>
+                <div className="page-enter flex flex-1 min-h-0 min-w-0 flex-col">{render()}</div>
+              </ErrorBoundary>
             </React.Suspense>
           </main>
+          </div>
         )}
       </div>
 

@@ -42,9 +42,8 @@ export default function ModsPage({ profiles = [], selectedProfileId, pageContext
     <div className="flex-1 flex flex-col min-h-0 min-w-0">
       {!inDetail && (
         <PageHeader
-          eyebrow="🍖 KHO BÁU RỒNG & MODS"
-          title="Kho Modpack & Ma Pháp Cổ Đại"
-          subtitle="Tìm kiếm mod, resource packs và shaders ma thuật dâng tặng Kobayashi-sama."
+          title="Mod & Modpack"
+          subtitle="Tìm mod, gói tài nguyên và shader phù hợp với hồ sơ của bạn."
         >
           {/* Platform tabs */}
           <div className="flex items-center gap-1 p-1 rounded-xl bg-bg0 ring-1 ring-line">
