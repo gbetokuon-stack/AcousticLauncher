@@ -5,7 +5,7 @@ import React from 'react'
 /** PageHeader — eyebrow + title + optional subtitle/right-slot. */
 export function PageHeader({ eyebrow, title, subtitle, children }) {
   return (
-    <div className="px-8 pt-6 pb-4 flex items-center justify-between gap-4 flex-shrink-0">
+    <div className="studio-head px-8 pt-6 pb-4 flex items-center justify-between gap-4 flex-shrink-0">
       <div className="flex-1 min-w-0">
         {eyebrow && (
           <span className="text-[9.5px] uppercase tracking-widest text-accent font-bold mb-1.5 block leading-none">{eyebrow}</span>
@@ -30,7 +30,7 @@ export function PageHeader({ eyebrow, title, subtitle, children }) {
 export function Card({ as: Tag = 'div', className = '', children, ...rest }) {
   return (
     <Tag
-      className={`rounded-xl bg-bg1/40 border border-line shadow-xl shadow-black/10 backdrop-blur-md ${className}`}
+      className={`studio-card ${className}`}
       {...rest}
     >
       {children}
@@ -116,7 +116,7 @@ export function ProgressBar({ value = 0, indeterminate = false, tone = 'accent',
   }
   const pct = Math.min(100, Math.max(0, value))
   return (
-    <div className={`relative h-1.5 rounded-full bg-bg0 border border-line overflow-hidden ${className}`}>
+    <div className={`relative h-2 rounded-full bg-bg0 border border-line overflow-hidden ${className}`}>
       {indeterminate ? (
         <div className="absolute inset-y-0 left-0 w-1/3 progress-indet rounded-full" />
       ) : (

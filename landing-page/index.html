@@ -1,18 +1,48 @@
 <!doctype html>
-<html lang="vi" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>XForge — Minecraft Client & Profile Manager Thế Hệ Mới</title>
-    <meta name="description" content="XForge là trình quản lý và khởi chạy Minecraft (Launcher) tối giản, hiện đại xây dựng trên Electron + React. Hỗ trợ giao diện kính mờ Glassmorphism, Java tự động và quản lý mod tối ưu." />
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#0b0c10] text-[#c5c6c7] font-sans antialiased overflow-x-hidden selection:bg-[#45f3ff] selection:text-[#0b0c10]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AcousticForge — Minecraft Launcher cho Windows</title>
+<meta name="description" content="Tải AcousticForge cho Windows x64. Quản lý hồ sơ Minecraft Java, cài mod và chọn Java Runtime từ một launcher.">
+<link rel="icon" href="forge.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body>
+<div class="scene"><video muted playsinline loop poster="poster.webp" preload="none" src="sunset.mp4"></video><div id="dust"></div></div>
+<header><a class="brand" href="#"><img src="forge.svg" width="36" alt="">AcousticForge</a>
+<nav><a href="#studio">Giao diện</a><a href="#download">Tải xuống</a><a href="#faq">Hỏi đáp</a></nav>
+<div class="actions"><button id="motion" aria-label="Tạm dừng hiệu ứng">Ⅱ</button><a class="git" href="https://github.com/gbetokuon-stack/AcousticLauncher">GitHub ↗</a></div></header>
+<main>
+<section class="hero">
+<a class="release" href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/latest"><i></i> <strong data-version>v0.1.8</strong> <span></span> Bản phát hành chính thức ↗</a>
+<h1>Acoustic<em>Forge</em></h1>
+<p>Launcher cho Minecraft Java Edition.<br>Chọn phiên bản, cài mod và vào game từ một nơi.</p>
+<div class="buttons"><a class="cta" data-type="Setup" href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Setup-0.1.8.exe"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M0 2 9 1V9H0ZM10 1 20 0V9H10ZM0 10H9V19L0 18ZM10 10H20V20L10 19Z"/></svg>Tải cho Windows</a><a class="ghost" data-type="Portable" href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Portable-0.1.8.exe">Bản Portable <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg></a></div>
+<small>Windows x64 &nbsp; · &nbsp; <span data-size="Setup">215,5 MiB</span> &nbsp; · &nbsp; Miễn phí</small>
+</section>
+<section id="studio">
+<button id="preview" aria-label="Phóng to ảnh giao diện"><img src="home.png" width="1360" height="800" alt="Trang chủ AcousticForge bản thử nghiệm"><span>⤢</span></button>
+<div class="switch"><button aria-pressed="true">Trang chủ</button><button aria-pressed="false">Hồ sơ</button></div>
+<p id="caption">Xem trước giao diện 0.1.9-preview.1 · Chưa có trong bản 0.1.8</p>
+</section>
+<div class="features">
+<article><b>01 / HỒ SƠ</b><h3>Mỗi thế giới một cấu hình</h3><p>Giữ riêng phiên bản Minecraft, bộ mod và dung lượng RAM cho từng hồ sơ.</p></article>
+<article><b>02 / MOD</b><h3>Chọn mod ngay trong app</h3><p>Tìm mod, shader và gói tài nguyên trên Modrinth hoặc CurseForge.</p></article>
+<article><b>03 / JAVA</b><h3>Quản lý Java Runtime</h3><p>Kiểm tra các bản Java đã cài và tải runtime phù hợp ngay trong launcher.</p></article>
+</div>
+<section id="download"><b>WINDOWS X64</b><h2>Chọn cách tải.</h2>
+<div class="downloads">
+<a data-type="Setup" href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Setup-0.1.8.exe"><h3>Setup ↓</h3><p>Cài launcher trên máy dùng thường xuyên.</p><small data-size="Setup">215,5 MiB</small> · <small data-version>v0.1.8</small></a>
+<a data-type="Portable" href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Portable-0.1.8.exe"><h3>Portable ↓</h3><p>Mở trực tiếp file .exe, bỏ qua bước cài đặt.</p><small data-size="Portable">215,2 MiB</small> · <small data-version>v0.1.8</small></a>
+</div>
+<a id="notes" href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/latest">Xem thay đổi trên GitHub ↗</a></section>
+<section id="faq"><h2>Hỏi đáp</h2>
+<details><summary>Mình đã cài 0.1.8, có cần tải lại?</summary><p>Nếu bạn dùng bản 0.1.8 cũ, hãy tải lại Setup hoặc Portable. GitHub đã cập nhật hai tệp trong cùng đợt phát hành. Các nút trên bỏ qua tệp Archive.</p></details>
+<details><summary>Làm sao để bắt đầu chơi?</summary><p>Mở launcher, thêm tài khoản Minecraft và tạo hồ sơ. Chọn phiên bản cùng Vanilla, Fabric hoặc Forge, sau đó chọn Chơi ngay. Launcher miễn phí, giấy phép Minecraft được bán riêng.</p></details>
+<details><summary>Vì sao giao diện tải về khác ảnh?</summary><p>Ảnh giới thiệu được chụp từ bản thử nghiệm 0.1.9-preview.1. Các nút tải dẫn đến bản phát hành ổn định trên GitHub.</p></details></section>
+</main>
+<footer><a href="https://github.com/gbetokuon-stack">Acoustic / gbetokuon-stack ↗</a><small>Dự án độc lập, không liên kết với Mojang hay Microsoft.</small></footer>
+<dialog><button aria-label="Đóng">×</button><img alt="Ảnh phóng to của launcher"></dialog>
+</body></html>

@@ -442,7 +442,7 @@ function AppInner() {
             muted
             playsInline
             onEnded={handleVideoEnded}
-            className="absolute inset-0 w-full h-full object-cover opacity-50 filter brightness-[0.4] contrast-[1.1]"
+            className="absolute inset-0 w-full h-full object-cover opacity-90 filter brightness-[0.85]"
             src={VIDEO_MAP[activeVideoBg]}
           />
         </div>

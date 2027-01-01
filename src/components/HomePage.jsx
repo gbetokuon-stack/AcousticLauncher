@@ -26,16 +26,16 @@ export default function HomePage(props) {
   </>
   const Action = !current ? Plus : !selectedAccount ? UserPlus : Play
   return <div className="lobby overflow-y-auto flex-1">
-    <div className="lobby-inner">
+    <div className="studio">
       <div className="lobby-row">
-        <h1>Trang chủ</h1>
+        <h1>{selectedAccount ? "Xin chào, " + selectedAccount.username : "AcousticForge"}</h1>
         <button onClick={() => showTools(true)}><SlidersHorizontal size={18}/> Công cụ</button>
       </div>
       <section className="world">
-        <img alt="" src={getVersionImage(current?.gameVersion || '1.20')}/>
+        <div className="horizon" aria-hidden="true" />
         <div className="world-copy">
           <div className="world-kicker"><GameController weight="fill" size={20}/> Minecraft Java Edition</div>
-          <h2 title={current?.name}>{current?.name || 'Bắt đầu hành trình'}</h2>
+          <h2 title={current?.name}>{current?.name || 'Thế giới đầu tiên'}</h2>
           {current ? <div className="world-meta">
             <span>{current.loader || 'Vanilla'} {current.gameVersion}</span>
             {current.ramGb && <span>{current.ramGb} GB RAM</span>}
@@ -48,7 +48,7 @@ export default function HomePage(props) {
             {current && <button title="Mở thư mục game" aria-label="Mở thư mục game" onClick={() => window.electronAPI.openProfileFolder(current.id)}><FolderOpen size={21}/></button>}
           </div>
         </div>
-      </section>
+      </section><div className="shelf">
       <div className="lobby-row">
         <h2>{others.length ? 'Hồ sơ khác' : 'Truy cập nhanh'}</h2>
         <button onClick={() => go('profiles')}>Quản lý hồ sơ <ArrowRight/></button>
@@ -62,6 +62,7 @@ export default function HomePage(props) {
         {!others.length && [['profiles', 'Hồ sơ game', Stack], ['mods', 'Khám phá mod', Plus], ['servers', 'Chơi cùng bạn bè', GameController]].map(([id,label,Icon]) =>
           <button key={id} onClick={() => go(id)}><Icon size={26} weight="duotone"/><strong>{label}</strong><ArrowRight/></button>)}
       </div>
+    </div>
     </div>
   </div>
 }

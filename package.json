@@ -1,7 +1,7 @@
 {
   "name": "acousticforge",
   "private": true,
-  "version": "0.1.8",
+  "version": "0.1.9-preview.1",
   "description": "AcousticForge — Minecraft Client & Profile Manager by Acoustic",
   "author": "Acoustic",
   "type": "module",
@@ -51,7 +51,13 @@
       "package.json",
       "electron/**/*",
       "!**/*.map",
-      { "from": "out/renderer", "to": "dist", "filter": ["**/*"] }
+      {
+        "from": "out/renderer",
+        "to": "dist",
+        "filter": [
+          "**/*"
+        ]
+      }
     ],
     "nsis": {
       "oneClick": true,

@@ -5,7 +5,7 @@ import {
   CornersOut, CornersIn
 } from '@phosphor-icons/react'
 import {
-  AcousticForgeDragonCrest,
+
   MaidBowIcon,
 } from './DragonIcons.jsx'
 import { THEMES } from '../theme/themeConfig.js'
@@ -189,7 +189,7 @@ export default function TitleBar({
         className="no-drag flex items-center pl-2 pr-3 h-full gap-2.5 min-w-0 cursor-pointer group flex-shrink-0"
       >
         <div className="group-hover:scale-110 transition-transform duration-200">
-          <AcousticForgeDragonCrest size={26} />
+          <img src="./forge.svg" width="30" alt="" />
         </div>
         <div className="flex flex-col">
           <div className="text-[13px] font-black tracking-tight text-fg flex items-center gap-1 leading-none">

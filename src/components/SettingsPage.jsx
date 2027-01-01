@@ -63,6 +63,7 @@ export default function SettingsPage({
     reload()
   }
 
+  if (!isElectron) return <PageHeader title="Cài đặt" subtitle="Mở ứng dụng AcousticForge trên Windows để chỉnh Java, bộ nhớ và giao diện." />
   if (loading || !settings) {
     return (
       <div className="flex-1 flex items-center justify-center text-fgdim gap-3">

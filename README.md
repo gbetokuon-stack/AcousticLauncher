@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/tag/v0.1.6">
-    <img src="https://img.shields.io/badge/Release-v0.1.6-brightgreen?style=for-the-badge&logo=github" alt="Release v0.1.6" />
+  <a href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/tag/v0.1.8">
+    <img src="https://img.shields.io/badge/Release-v0.1.8-brightgreen?style=for-the-badge&logo=github" alt="Release v0.1.8" />
   </a>
-  <a href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.6/AcousticForge-Portable-0.1.6.exe">
+  <a href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Portable-0.1.8.exe">
     <img src="https://img.shields.io/badge/Download-Portable_EXE-blue?style=for-the-badge&logo=windows" alt="Download Portable" />
   </a>
-  <a href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.6/AcousticForge-Setup-0.1.6.exe">
+  <a href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Setup-0.1.8.exe">
     <img src="https://img.shields.io/badge/Download-Setup_Installer-purple?style=for-the-badge&logo=windows" alt="Download Setup" />
   </a>
 </p>
@@ -28,8 +28,8 @@ Người dùng không cần cài đặt môi trường lập trình (Node.js, Gi
 
 | Phiên Bản | Chi Tiết | Dung Lượng | Tải Về Trực Tiếp |
 | :--- | :--- | :---: | :---: |
-| **🚀 AcousticForge Portable** | **Khuyên Dùng:** Mở chạy ngay không cần cài đặt. Thích hợp lưu trữ trên USB hoặc chơi nhanh. | ~215 MB | [⬇️ **Tải AcousticForge-Portable-0.1.6.exe**](https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.6/AcousticForge-Portable-0.1.6.exe) |
-| **📦 AcousticForge Setup** | Bộ cài đặt Windows hoàn chỉnh (Installer), tự tạo biểu tượng Desktop và Start Menu. | ~216 MB | [⬇️ **Tải AcousticForge-Setup-0.1.6.exe**](https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.6/AcousticForge-Setup-0.1.6.exe) |
+| **🚀 AcousticForge Portable** | **Khuyên Dùng:** Mở chạy ngay không cần cài đặt. Thích hợp lưu trữ trên USB hoặc chơi nhanh. | ~215 MB | [⬇️ **Tải AcousticForge-Portable-0.1.8.exe**](https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Portable-0.1.8.exe) |
+| **📦 AcousticForge Setup** | Bộ cài đặt Windows hoàn chỉnh (Installer), tự tạo biểu tượng Desktop và Start Menu. | ~216 MB | [⬇️ **Tải AcousticForge-Setup-0.1.8.exe**](https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Setup-0.1.8.exe) |
 
 > 📌 **Toàn bộ bản cập nhật:** Truy cập danh sách phiên bản đầy đủ tại [GitHub Releases](https://github.com/gbetokuon-stack/AcousticLauncher/releases).
 
@@ -66,3 +66,14 @@ Người dùng không cần cài đặt môi trường lập trình (Node.js, Gi
 ## 👤 Tác giả (Author)
 
 [Acoustic](https://github.com/gbetokuon-stack)
+
+
+## Giao diện thử nghiệm 0.1.9-preview.1
+
+Trang chủ dùng nền video, thanh điều hướng ngang và khu vực truy cập nhanh. Mở ứng dụng bằng `npm ci` rồi `npm start` với Node.js 22.12 trở lên. Chạy `npm run build` để kiểm tra giao diện và `npm run electron:build` để đóng gói Windows. Trên máy thiếu Visual Studio Build Tools, bản thử nghiệm đã dùng `npm run electron:build -- --config.npmRebuild=false` để bỏ qua bước biên dịch lại phụ thuộc tùy chọn register-scheme. Kiểm tra lại tích hợp Discord trước khi phát hành.
+
+## Web tải trên Vercel
+
+Chọn thư mục gốc dự án Vercel là `landing-page`, preset Other. Đây là trang tĩnh có sẵn HTML, CSS, JavaScript và video. Bỏ trống lệnh build và dùng thư mục đầu ra `.`. Nếu chỉ tải riêng thư mục web, dùng thư mục gốc của nó.
+
+Trang lấy phiên bản ổn định từ GitHub Releases và chỉ nhận đúng cặp AcousticForge-Setup và AcousticForge-Portable có số phiên bản trùng với tag. Khi API không phản hồi, trang dùng liên kết 0.1.8 trong HTML. Cập nhật liên kết dự phòng khi phát hành bản ổn định tiếp theo.
