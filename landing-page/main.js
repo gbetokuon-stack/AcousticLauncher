@@ -1,47 +1,85 @@
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s)
-const video=$('video'),motion=$('#motion'),preview=$('#preview'),modal=$('dialog')
-let paused=matchMedia('(prefers-reduced-motion:reduce)').matches,visible=true
+const video=$('video'), motion=$('#motion'), preview=$('#preview'), modal=$('dialog')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let paused=reduced.matches || !!navigator.connection?.saveData
+let visible=true, frame=0, x=0, y=0, targetX=0, targetY=0, last=0
+
 function playback(){
- if(paused||document.hidden||!visible)video.pause()
+ const idle=paused || document.hidden || !visible || modal.open
+ $('.scene').classList.toggle('idle',idle)
+ if(idle)video.pause()
  else video.play().catch(()=>{})
 }
 function effects(){
- document.body.classList.toggle('paused',paused)
+ document.documentElement.classList.toggle('paused',paused)
  motion.textContent=paused?'▶':'Ⅱ'
  motion.setAttribute('aria-label',paused?'Bật hiệu ứng':'Tạm dừng hiệu ứng')
- preview.removeAttribute('style')
+ if(paused){
+  cancelAnimationFrame(frame)
+  x=y=targetX=targetY=frame=0
+  preview.style.transform=''
+ }
  playback()
 }
 motion.onclick=()=>{paused=!paused;effects()}
+reduced.onchange=()=>{paused=reduced.matches;effects()}
 document.addEventListener('visibilitychange',playback)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;playback()}).observe($('.scene'))
-for(let i=0;i<58;i++){
+const dust=document.createDocumentFragment()
+for(let i=0;i<(innerWidth<760?12:32);i++){
  const dot=document.createElement('i')
  dot.style.left=Math.random()*100+'%'
  dot.style.animationDuration=6+Math.random()*12+'s'
  dot.style.animationDelay=-Math.random()*18+'s'
- $('#dust').append(dot)
+ dust.append(dot)
 }
+$('#dust').append(dust)
 effects()
+
+// Ease towards the pointer using elapsed time so high-refresh screens feel consistent.
+function tilt(now){
+ const weight=1-Math.exp(-Math.min(now-last,64)/95)
+ last=now
+ x+=(targetX-x)*weight
+ y+=(targetY-y)*weight
+ const resting=Math.abs(x-targetX)+Math.abs(y-targetY)<.006
+ if(resting){x=targetX;y=targetY}
+ preview.style.transform=x||y?'perspective(1400px) rotateX('+x+'deg) rotateY('+y+'deg)':''
+ frame=resting?0:requestAnimationFrame(tilt)
+}
+function aim(a,b){
+ if(paused||(!frame&&a===x&&b===y))return
+ targetX=a;targetY=b
+ if(!frame){last=performance.now();frame=requestAnimationFrame(tilt)}
+}
+let rect
+preview.onpointerenter=()=>{rect=preview.getBoundingClientRect()}
 preview.onpointermove=e=>{
  if(paused||e.pointerType!=='mouse')return
- const r=preview.getBoundingClientRect()
- preview.style.setProperty('--x',(0.5-(e.clientY-r.top)/r.height)*5+'deg')
- preview.style.setProperty('--y',((e.clientX-r.left)/r.width-.5)*6+'deg')
+ rect??=preview.getBoundingClientRect()
+ aim((.5-(e.clientY-rect.top)/rect.height)*3,((e.clientX-rect.left)/rect.width-.5)*4)
 }
-preview.onpointerleave=()=>preview.removeAttribute('style')
-preview.onclick=()=>{$('dialog img').src=$('#preview img').src;modal.showModal()}
+preview.onpointerleave=()=>aim(0,0)
+function reset(){rect=null;aim(0,0)}
+addEventListener('scroll',reset,{passive:true})
+addEventListener('resize',reset)
+const images=all('#preview img')
+let selected=0
+preview.onclick=()=>{
+ $('dialog img').src=images[selected].src
+ modal.showModal()
+ playback()
+}
+modal.onclose=playback
 modal.onclick=()=>modal.close()
 all('.switch button').forEach((button,i)=>button.onclick=()=>{
+ selected=i
  all('.switch button').forEach(b=>b.setAttribute('aria-pressed',b===button))
- const img=$('#preview img')
- img.src=i?'view2.png':'home.png'
- img.alt='AcousticForge · '+button.textContent
- if(!paused)img.animate([{opacity:.35},{opacity:1}],{duration:360})
+ preview.classList.toggle('profiles',i===1)
 })
 const observer=new IntersectionObserver(items=>items.forEach(e=>{
  if(e.isIntersecting){e.target.classList.add('reveal');observer.unobserve(e.target)}
-}))
+}),{rootMargin:'0px 0px 48px'})
 all('article,#download,#faq').forEach(el=>observer.observe(el))
 async function latest(){
  const repo='gbetokuon-stack/AcousticLauncher'
