@@ -7,7 +7,10 @@ const rpc = require('../electron/discordRPC.cjs')
 test('Discord branding, page text and game timestamps survive connection', async t => {
   const sent = []
   const client = new EventEmitter()
-  client.login = async () => client.emit('ready')
+  client.login = async ({clientId}) => {
+    assert.equal(clientId, '1588937232516124868')
+    client.emit('ready')
+  }
   client.destroy = () => {}
   client.request = async (cmd, payload) => sent.push({cmd, ...payload})
   t.mock.method(discord, 'register', () => {})

@@ -2,7 +2,7 @@
 
 const DiscordRPC = require('discord-rpc')
 
-const CLIENT_ID = '1532141524635226343'
+const CLIENT_ID = '1588937232516124868'
 
 const LOGO = 'https://raw.githubusercontent.com/gbetokuon-stack/AcousticForge/main/public/icon.png'
 
