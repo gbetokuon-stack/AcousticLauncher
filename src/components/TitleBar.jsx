@@ -79,7 +79,7 @@ export default function TitleBar({
   const fetchReleases = async () => {
     setLoading(true)
     try {
-      const res = await fetch('https://api.github.com/repos/gbetokuon-stack/AcousticLauncher/releases')
+      const res = await fetch('https://api.github.com/repos/gbetokuon-stack/AcousticForge/releases')
       if (res.ok) {
         const data = await res.json()
         const formatted = data.map(rel => ({

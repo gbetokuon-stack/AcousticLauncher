@@ -82,7 +82,7 @@ const observer=new IntersectionObserver(items=>items.forEach(e=>{
 }),{rootMargin:'0px 0px 48px'})
 all('article,#download,#faq').forEach(el=>observer.observe(el))
 async function latest(){
- const repo='gbetokuon-stack/AcousticLauncher'
+ const repo='gbetokuon-stack/AcousticForge'
  const response=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{signal:AbortSignal.timeout(7000)})
  if(!response.ok)return
  const release=await response.json(),tag=release.tag_name

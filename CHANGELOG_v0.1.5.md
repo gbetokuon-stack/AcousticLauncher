@@ -6,7 +6,7 @@ Bản cập nhật v0.1.5 tập trung nâng cao trải nghiệm người dùng t
 
 ## 1. 🔔 Tích hợp Thông báo Cập nhật Messenger Style
 - Thêm biểu tượng **Chuông báo (Bell icon)** ngay trên thanh tiêu đề ứng dụng (TitleBar).
-- **Chấm đỏ thông báo mới:** Tự động phát hiện phiên bản phát hành mới từ GitHub (gbetokuon-stack/AcousticLauncher) và hiển thị chấm đỏ báo hiệu. Tự động tắt chấm đỏ sau khi click.
+- **Chấm đỏ thông báo mới:** Tự động phát hiện phiên bản phát hành mới từ GitHub (gbetokuon-stack/AcousticForge) và hiển thị chấm đỏ báo hiệu. Tự động tắt chấm đỏ sau khi click.
 - **Dropdown danh sách:** Click vào chuông sẽ rủ xuống menu dropdown chứa danh sách 3 bản cập nhật mới nhất (cuộn chuột để xem các bản cũ hơn) được thiết kế dạng kính mờ tinh tế.
 - **Modal chi tiết:** Click vào một bản cập nhật bất kỳ sẽ hiển thị Modal changelog với bộ parse Markdown tự xây dựng cực đẹp mắt và nút đi tới GitHub trực tiếp.
 - **Đồng bộ scrollbar:** Tùy chỉnh thanh cuộn siêu mảnh, màu hồng bo góc đồng bộ 100% với phong cách chung của launcher.

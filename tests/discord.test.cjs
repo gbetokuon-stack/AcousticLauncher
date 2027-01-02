@@ -21,7 +21,7 @@ test('Discord branding, page text and game timestamps survive connection', async
     const {cmd, activity} = sent.at(-1)
     assert.equal(cmd, 'SET_ACTIVITY')
     assert.equal(activity.name, 'AcousticForge')
-    assert.match(activity.assets.large_image, /AcousticLauncher\/main\/public\/icon.png$/)
+    assert.match(activity.assets.large_image, /AcousticForge\/main\/public\/icon.png$/)
     assert.notEqual(activity.state, page)
     assert.equal(activity.timestamps, undefined)
     if (page === 'profiles') assert.equal(activity.state, 'Quản lý hồ sơ')

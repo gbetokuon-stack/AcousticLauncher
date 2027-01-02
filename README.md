@@ -1,7 +1,7 @@
-# AcousticLauncher - Minecraft Client & Profile Manager
+# AcousticForge - Minecraft Client & Profile Manager
 
 <p align="center">
-  <img src="build-resources/icon.png" width="120" alt="AcousticLauncher Logo" />
+  <img src="build-resources/icon.png" width="120" alt="AcousticForge Logo" />
 </p>
 
 <p align="center">
@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/tag/v0.1.8">
+  <a href="https://github.com/gbetokuon-stack/AcousticForge/releases/tag/v0.1.8">
     <img src="https://img.shields.io/badge/Release-v0.1.8-brightgreen?style=for-the-badge&logo=github" alt="Release v0.1.8" />
   </a>
-  <a href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Portable-0.1.8.exe">
+  <a href="https://github.com/gbetokuon-stack/AcousticForge/releases/download/v0.1.8/AcousticForge-Portable-0.1.8.exe">
     <img src="https://img.shields.io/badge/Download-Portable_EXE-blue?style=for-the-badge&logo=windows" alt="Download Portable" />
   </a>
-  <a href="https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Setup-0.1.8.exe">
+  <a href="https://github.com/gbetokuon-stack/AcousticForge/releases/download/v0.1.8/AcousticForge-Setup-0.1.8.exe">
     <img src="https://img.shields.io/badge/Download-Setup_Installer-purple?style=for-the-badge&logo=windows" alt="Download Setup" />
   </a>
 </p>
@@ -28,10 +28,10 @@ Người dùng không cần cài đặt môi trường lập trình (Node.js, Gi
 
 | Phiên Bản | Chi Tiết | Dung Lượng | Tải Về Trực Tiếp |
 | :--- | :--- | :---: | :---: |
-| **🚀 AcousticForge Portable** | **Khuyên Dùng:** Mở chạy ngay không cần cài đặt. Thích hợp lưu trữ trên USB hoặc chơi nhanh. | ~215 MB | [⬇️ **Tải AcousticForge-Portable-0.1.8.exe**](https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Portable-0.1.8.exe) |
-| **📦 AcousticForge Setup** | Bộ cài đặt Windows hoàn chỉnh (Installer), tự tạo biểu tượng Desktop và Start Menu. | ~216 MB | [⬇️ **Tải AcousticForge-Setup-0.1.8.exe**](https://github.com/gbetokuon-stack/AcousticLauncher/releases/download/v0.1.8/AcousticForge-Setup-0.1.8.exe) |
+| **🚀 AcousticForge Portable** | **Khuyên Dùng:** Mở chạy ngay không cần cài đặt. Thích hợp lưu trữ trên USB hoặc chơi nhanh. | ~215 MB | [⬇️ **Tải AcousticForge-Portable-0.1.8.exe**](https://github.com/gbetokuon-stack/AcousticForge/releases/download/v0.1.8/AcousticForge-Portable-0.1.8.exe) |
+| **📦 AcousticForge Setup** | Bộ cài đặt Windows hoàn chỉnh (Installer), tự tạo biểu tượng Desktop và Start Menu. | ~216 MB | [⬇️ **Tải AcousticForge-Setup-0.1.8.exe**](https://github.com/gbetokuon-stack/AcousticForge/releases/download/v0.1.8/AcousticForge-Setup-0.1.8.exe) |
 
-> 📌 **Toàn bộ bản cập nhật:** Truy cập danh sách phiên bản đầy đủ tại [GitHub Releases](https://github.com/gbetokuon-stack/AcousticLauncher/releases).
+> 📌 **Toàn bộ bản cập nhật:** Truy cập danh sách phiên bản đầy đủ tại [GitHub Releases](https://github.com/gbetokuon-stack/AcousticForge/releases).
 
 ### 🎮 Hướng Dẫn Nhanh 3 Bước
 1. **Tải file:** Nhấp vào liên kết tải về trực tiếp ở bảng phía trên.

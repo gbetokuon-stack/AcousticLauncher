@@ -4,7 +4,7 @@ const DiscordRPC = require('discord-rpc')
 
 const CLIENT_ID = '1532141524635226343'
 
-const LOGO = 'https://raw.githubusercontent.com/gbetokuon-stack/AcousticLauncher/main/public/icon.png'
+const LOGO = 'https://raw.githubusercontent.com/gbetokuon-stack/AcousticForge/main/public/icon.png'
 
 let client = null
 let connected = false
